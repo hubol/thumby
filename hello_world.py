@@ -84,11 +84,17 @@ def step_jiggle(obj: GameObject):
 # Set the FPS (without this call, the default fps is 30)
 thumby.display.setFPS(60)
 
+note_freqs = [261.63, 329.63, 440.00]
 reel_speeds = [0, 0, 0]
 
 def mk_step_reel(index: int):
     def step_reel(obj: GameObject):
+        previous_y = obj.y
         obj.y += reel_speeds[index]
+
+        if (previous_y <= 8 and obj.y > 8):
+            thumby.audio.play(round(note_freqs[index]), 100)
+
         if (obj.y >= 40):
             obj.y -= 72
         elif (obj.y < -32):
